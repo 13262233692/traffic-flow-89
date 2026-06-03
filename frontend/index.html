@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>城市交通流3D可视化</title>
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Cesium.js"></script>
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="cesiumContainer"></div>
+    
+    <div id="controlPanel" class="control-panel">
+        <h2>🚗 交通流控制面板</h2>
+        
+        <div class="panel-section">
+            <h3>连接状态</h3>
+            <div class="status-item">
+                <span class="status-label">WebSocket:</span>
+                <span id="wsStatus" class="status-badge disconnected">未连接</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">仿真时间:</span>
+                <span id="simTime" class="status-value">0.0s</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">车辆数量:</span>
+                <span id="vehicleCount" class="status-value">0</span>
+            </div>
+        </div>
+        
+        <div class="panel-section">
+            <h3>仿真控制</h3>
+            <div class="button-group">
+                <button id="btnConnect" class="btn btn-primary">连接</button>
+                <button id="btnDisconnect" class="btn btn-danger" disabled>断开</button>
+            </div>
+        </div>
+        
+        <div class="panel-section">
+            <h3>显示选项</h3>
+            <div class="checkbox-item">
+                <input type="checkbox" id="showVehicles" checked>
+                <label for="showVehicles">显示车辆</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="showTrafficLights" checked>
+                <label for="showTrafficLights">显示信号灯</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="showHeatmap">
+                <label for="showHeatmap">显示热力图</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="showLabels">
+                <label for="showLabels">显示标签</label>
+            </div>
+        </div>
+        
+        <div class="panel-section">
+            <h3>性能设置</h3>
+            <div class="color-item">
+                <label>渲染模式</label>
+                <select id="renderMode">
+                    <option value="instanced">实例化渲染 (高性能)</option>
+                    <option value="classic">传统渲染 (兼容)</option>
+                </select>
+            </div>
+            <div class="slider-item">
+                <label>更新帧率</label>
+                <input type="range" id="updateInterval" min="16" max="200" value="50">
+                <span id="updateIntervalValue">50ms</span>
+            </div>
+        </div>
+        
+        <div class="panel-section">
+            <h3>车辆样式</h3>
+            <div class="slider-item">
+                <label>车辆大小</label>
+                <input type="range" id="vehicleScale" min="1" max="10" value="3">
+                <span id="vehicleScaleValue">3</span>
+            </div>
+            <div class="color-item">
+                <label>车辆颜色</label>
+                <select id="vehicleColorMode">
+                    <option value="type">按类型</option>
+                    <option value="speed">按速度</option>
+                    <option value="random">随机</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="panel-section">
+            <h3>热力图设置</h3>
+            <div class="slider-item">
+                <label>热力强度</label>
+                <input type="range" id="heatmapIntensity" min="1" max="10" value="5">
+                <span id="heatmapIntensityValue">5</span>
+            </div>
+            <div class="slider-item">
+                <label>点大小</label>
+                <input type="range" id="heatmapSize" min="5" max="50" value="20">
+                <span id="heatmapSizeValue">20</span>
+            </div>
+        </div>
+        
+        <div class="panel-section">
+            <h3>视角控制</h3>
+            <div class="button-group">
+                <button id="btnTopDown" class="btn">俯视图</button>
+                <button id="btnPerspective" class="btn">透视图</button>
+                <button id="btnFollow" class="btn" disabled>跟随车辆</button>
+            </div>
+        </div>
+        
+        <div class="panel-section">
+            <h3>🚦 信号灯优化</h3>
+            <div class="status-item">
+                <span class="status-label">信号灯数量:</span>
+                <span id="tlCount" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">已优化:</span>
+                <span id="tlOptimized" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">平均LOS:</span>
+                <span id="avgLOS" class="status-value">-</span>
+            </div>
+            <div class="button-group">
+                <button id="btnApplyAllOptimizations" class="btn btn-primary" disabled>应用全部优化</button>
+                <button id="btnResetTrafficLights" class="btn btn-danger" disabled>重置信号灯</button>
+            </div>
+            
+            <div class="optimization-list" id="optimizationList">
+                <div class="empty-state">等待仿真数据...</div>
+            </div>
+        </div>
+        
+        <div class="panel-section">
+            <h3>对比模拟</h3>
+            <div class="comparison-metrics">
+                <div class="metric-before">
+                    <span class="metric-label">优化前平均延误</span>
+                    <span id="delayBefore" class="metric-value">-</span>
+                </div>
+                <div class="metric-arrow">→</div>
+                <div class="metric-after">
+                    <span class="metric-label">优化后预测</span>
+                    <span id="delayAfter" class="metric-value">-</span>
+                </div>
+            </div>
+            <div class="improvement-bar">
+                <div class="improvement-fill" id="improvementFill" style="width: 0%"></div>
+            </div>
+            <div class="improvement-text" id="improvementText">预计延误减少: 0%</div>
+        </div>
+        
+        <div class="panel-section">
+            <h3>统计信息</h3>
+            <div id="statsContainer" class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-label">平均速度</span>
+                    <span id="avgSpeed" class="stat-value">0 m/s</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">拥堵路段</span>
+                    <span id="congestedEdges" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">总等待车辆</span>
+                    <span id="totalWaiting" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">帧率</span>
+                    <span id="fps" class="stat-value">0 FPS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button id="togglePanel" class="toggle-panel">◀</button>
+    
+    <div id="tooltip" class="tooltip"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

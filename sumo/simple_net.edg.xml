@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="E00-01" from="n00" to="n01" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E01-00" from="n01" to="n00" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E01-02" from="n01" to="n02" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E02-01" from="n02" to="n01" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E02-03" from="n02" to="n03" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E03-02" from="n03" to="n02" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    
+    <edge id="E10-11" from="n10" to="n11" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E11-10" from="n11" to="n10" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E11-12" from="n11" to="n12" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E12-11" from="n12" to="n11" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E12-13" from="n12" to="n13" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E13-12" from="n13" to="n12" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    
+    <edge id="E20-21" from="n20" to="n21" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E21-20" from="n21" to="n20" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E21-22" from="n21" to="n22" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E22-21" from="n22" to="n21" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E22-23" from="n22" to="n23" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E23-22" from="n23" to="n22" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    
+    <edge id="E30-31" from="n30" to="n31" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E31-30" from="n31" to="n30" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E31-32" from="n31" to="n32" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E32-31" from="n32" to="n31" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E32-33" from="n32" to="n33" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E33-32" from="n33" to="n32" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    
+    <edge id="E00-10" from="n00" to="n10" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E10-00" from="n10" to="n00" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E10-20" from="n10" to="n20" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E20-10" from="n20" to="n10" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E20-30" from="n20" to="n30" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E30-20" from="n30" to="n20" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    
+    <edge id="E01-11" from="n01" to="n11" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E11-01" from="n11" to="n01" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E11-21" from="n11" to="n21" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E21-11" from="n21" to="n11" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E21-31" from="n21" to="n31" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E31-21" from="n31" to="n21" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    
+    <edge id="E02-12" from="n02" to="n12" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E12-02" from="n12" to="n02" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E12-22" from="n12" to="n22" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E22-12" from="n22" to="n12" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E22-32" from="n22" to="n32" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E32-22" from="n32" to="n22" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    
+    <edge id="E03-13" from="n03" to="n13" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E13-03" from="n13" to="n03" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E13-23" from="n13" to="n23" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E23-13" from="n23" to="n13" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E23-33" from="n23" to="n33" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+    <edge id="E33-23" from="n33" to="n23" priority="1" numLanes="2" speed="13.89" type="highway.primary"/>
+</edges>
